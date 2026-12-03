@@ -246,8 +246,8 @@ View the generated output in `docs/_build/html/index.html`.
 
 ## Presentation & Deliverables
 
-- **Project Poster:** [Link to Poster PDF](presentation/poster.pdf)
-- **Demo Video:** [Video Link](https://youtube.com/...)
+- **Project Poster:** [Project Poster](Images/posterDE2.png)
+- **Demo Video:** [Video Link](https://youtu.be/rpqTOe8-mJg?si=3HVr-e3tkqGWokH0)
 
 ---
 
