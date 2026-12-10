@@ -122,49 +122,53 @@ The application supports two operating modes selected via `LOW_POWER_MODE` in `s
 ## Repository Structure
 ```text
 DE2-project
-├─ docs/                                 # Sphinx project documentation
-│  ├─ conf.py                            # Sphinx build configuration
-│  └─ index.rst                          # Documentation entry point
-├─ Images/                               # System diagrams and dashboard captures
-│  ├─ Block_diagram.png                  # High-level system architecture diagram
-│  ├─ ThingSpeak.png                     # ThingSpeak live telemetry dashboard screenshot
-│  └─ Wiring.png                         # Raspberry Pi Pico W hardware wiring schematic
-├─ presentation/                         # Project presentation slides and materials
-├─ README.md                             # Project overview, pinout, and documentation
-├─ src/                                  # Main MicroPython source code
-│  ├─ drivers/                           # Modular hardware driver wrappers
-│  │  ├─ actuator.py                     # Digital MOSFET fan switch driver
-│  │  ├─ bme280_sensor.py                # BME280 temperature, humidity & pressure wrapper
-│  │  ├─ led_strip.py                    # WS2812B NeoPixel LED strip controller
-│  │  ├─ light_sensor.py                 # LDR ambient light sensor (ADC) with hysteresis
-│  │  ├─ rotary.py                       # KY-040 rotary encoder & button driver (IRQ-based)
-│  │  ├─ sh1106_display.py               # SH1106 128×64 OLED display UI wrapper
-│  │  ├─ thingspeak_upload.py            # Wi-Fi & ThingSpeak HTTP POST telemetry uploader
-│  │  └─ __init__.py                     # Driver package exports
-│  ├─ fullpower.py                       # Full-power non-blocking superloop
-│  ├─ lowpower.py                        # Low-power lightsleep loop (60 s active cycle)
-│  ├─ main.py                            # Entry point & mode dispatcher (reads LOW_POWER_MODE)
-│  └─ settings.py                        # Pinout, credentials, power mode, thresholds & intervals
-└─ tests/                                # Standalone hardware & integration test scripts
-   ├─ test_actuators.py                  # MOSFET fan switching test
-   ├─ test_bme280.py                     # BME280 sensor reading test
-   ├─ test_i2c_scan.py                   # I2C bus device address scanner
-   ├─ test_ldr.py                        # Raw LDR ADC voltage test
-   ├─ test_led_strip.py                  # NeoPixel LED strip color/state test
-   ├─ test_LightControl.py               # Integrated LDR + LED strip control test
-   ├─ test_light_sensor.py               # LightSensor class percentage & hysteresis test
-   ├─ test_oled.py                       # SH1106 OLED display rendering test
-   ├─ test_results/                      # Hardware test screenshots & verification photos
-   │  ├─ test_result_bme280.png          # BME280 terminal output capture
-   │  ├─ test_result_i2c_scan.png        # I2C scan output (0x76 & 0x3C detected)
-   │  ├─ test_result_LightControl.png    # Integrated light control terminal output
-   │  ├─ test_result_LightControl_off.png# LED strip OFF state (sufficient ambient light)
-   │  ├─ test_result_LightControl_on.png # LED strip ON state (low ambient light)
-   │  ├─ test_result_oled.png            # OLED display rendering test photo
-   │  ├─ test_result_oled_state0.png     # OLED monitor screen (menu mode 0)
-   │  └─ test_result_rotary.png          # Rotary encoder & button test output
-   ├─ test_rotary.py                     # KY-040 rotary encoder & button test
-   └─ test_tsupload.py                   # ThingSpeak cloud upload test
+├─ docs/                                   # Sphinx project documentation
+│  ├─ api.rst                              # Auto-generated API & driver reference
+│  ├─ conf.py                              # Sphinx build configuration
+│  ├─ hardware.rst                         # Hardware architecture, pinout & wiring docs
+│  ├─ index.rst                            # Documentation entry point
+│  ├─ overview.rst                         # System overview & operating modes
+│  └─ _build/                              # Generated HTML documentation (Sphinx output)
+├─ Images/                                 # System diagrams, poster & dashboard captures
+│  ├─ Block_diagram.png                    # High-level system architecture diagram
+│  ├─ posterDE2.png                        # Project presentation poster
+│  ├─ ThingSpeak.png                       # ThingSpeak live telemetry dashboard screenshot
+│  └─ Wiring.png                           # Raspberry Pi Pico W hardware wiring schematic
+├─ README.md                               # Project overview, pinout, and documentation
+├─ src/                                    # Main MicroPython source code
+│  ├─ drivers/                             # Modular hardware driver wrappers
+│  │  ├─ actuator.py                       # Digital MOSFET fan switch driver
+│  │  ├─ bme280_sensor.py                  # BME280 temperature, humidity & pressure wrapper
+│  │  ├─ led_strip.py                      # WS2812B NeoPixel LED strip controller
+│  │  ├─ light_sensor.py                   # LDR ambient light sensor (ADC) with hysteresis
+│  │  ├─ rotary.py                         # KY-040 rotary encoder & button driver (IRQ-based)
+│  │  ├─ sh1106_display.py                 # SH1106 128×64 OLED display UI wrapper
+│  │  ├─ thingspeak_upload.py              # Wi-Fi & ThingSpeak HTTP POST telemetry uploader
+│  │  └─ __init__.py                       # Driver package exports
+│  ├─ fullpower.py                         # Full-power non-blocking superloop
+│  ├─ lowpower.py                          # Low-power lightsleep loop (60 s active cycle)
+│  ├─ main.py                              # Entry point & mode dispatcher (reads LOW_POWER_MODE)
+│  └─ settings.py                          # Pinout, credentials, power mode, thresholds & intervals
+└─ tests/                                  # Standalone hardware & integration test scripts
+   ├─ test_actuators.py                    # MOSFET fan switching test
+   ├─ test_bme280.py                       # BME280 sensor reading test
+   ├─ test_i2c_scan.py                     # I2C bus device address scanner
+   ├─ test_ldr.py                          # Raw LDR ADC voltage test
+   ├─ test_led_strip.py                    # NeoPixel LED strip color/state test
+   ├─ test_LightControl.py                 # Integrated LDR + LED strip control test
+   ├─ test_light_sensor.py                 # LightSensor class percentage & hysteresis test
+   ├─ test_oled.py                         # SH1106 OLED display rendering test
+   ├─ test_results/                        # Hardware test screenshots & verification photos
+   │  ├─ test_result_bme280.png            # BME280 terminal output capture
+   │  ├─ test_result_i2c_scan.png          # I2C scan output (0x76 & 0x3C detected)
+   │  ├─ test_result_LightControl.png      # Integrated light control terminal output
+   │  ├─ test_result_LightControl_off.png  # LED strip OFF state (sufficient ambient light)
+   │  ├─ test_result_LightControl_on.png   # LED strip ON state (low ambient light)
+   │  ├─ test_result_oled.png              # OLED display rendering test photo
+   │  ├─ test_result_oled_state0.png       # OLED monitor screen (menu mode 0)
+   │  └─ test_result_rotary.png            # Rotary encoder & button test output
+   ├─ test_rotary.py                       # KY-040 rotary encoder & button test
+   └─ test_tsupload.py                     # ThingSpeak cloud upload test
 ```
 
 ---
