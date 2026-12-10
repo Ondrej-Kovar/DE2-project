@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference &mdash; Smart Greenhouse Monitor 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Hardware &amp; Wiring" href="hardware.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Smart Greenhouse Monitor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Project Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware &amp; Wiring</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-settings">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-main_fullpower">Main Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main_fullpower.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#strategy">Strategy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main_lowpower.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#hardware-drivers">Hardware Drivers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.actuator">Actuator (Fan)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.actuator.Actuator"><code class="docutils literal notranslate"><span class="pre">Actuator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.actuator.Fan"><code class="docutils literal notranslate"><span class="pre">Fan</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.bme280_sensor">BME280 Environment Sensor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.bme280_sensor.BME280Sensor"><code class="docutils literal notranslate"><span class="pre">BME280Sensor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.led_strip">NeoPixel LED Strip</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.led_strip.LEDStrip"><code class="docutils literal notranslate"><span class="pre">LEDStrip</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.light_sensor">LDR Light Sensor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.light_sensor.LightSensor"><code class="docutils literal notranslate"><span class="pre">LightSensor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.rotary">KY-040 Rotary Encoder</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.rotary.RotaryEncoder"><code class="docutils literal notranslate"><span class="pre">RotaryEncoder</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.sh1106_display">SH1106 OLED Display</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.sh1106_display.OLEDDisplay"><code class="docutils literal notranslate"><span class="pre">OLEDDisplay</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#sh1106-oled-display-highlighted-menu">SH1106 OLED Display (Highlighted Menu)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-drivers.thingspeak_upload">ThingSpeak Cloud Uploader</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#drivers.thingspeak_upload.ThingSpeakUpload"><code class="docutils literal notranslate"><span class="pre">ThingSpeakUpload</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Smart Greenhouse Monitor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<p>This section is automatically generated from the MicroPython source code docstrings in <code class="docutils literal notranslate"><span class="pre">src/</span></code>.</p>
+<section id="module-settings">
+<span id="configuration"></span><h2>Configuration<a class="headerlink" href="#module-settings" title="Link to this heading"></a></h2>
+<p>Configuration parameters, pin assignments, and default thresholds
+for the Smart Greenhouse Monitoring &amp; Control System.</p>
+</section>
+<section id="module-main_fullpower">
+<span id="main-applications"></span><h2>Main Applications<a class="headerlink" href="#module-main_fullpower" title="Link to this heading"></a></h2>
+<p>Full-power main loop for the Smart Greenhouse System (DE2 Project).
+Runs a non-blocking superloop integrating BME280, LDR, SH1106 OLED,
+KY-040 rotary encoder, MOSFET fan, NeoPixel LED strip, and ThingSpeak telemetry.</p>
+<p>This file is selected automatically when LOW_POWER_MODE = False in settings.py.</p>
+<p>Authors: Richard Kralovsky, Ondrej Kovar, Adam Koutny</p>
+<p>History
+18.11.2026 Innit.
+19.11.2026 Testing implementation - button was not debounced properly (fixed)
+19.11.2026 Testing impl. - everything OK
+26.11.2026 Tested machine.idle() instead of time.sleep_ms(10) for lower power consumption
+26.11.2026 Moved to main_fullpower.py; main.py is now a dispatcher (LOW_POWER_MODE flag)</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="main_fullpower.main">
+<span class="sig-prename descclassname"><span class="pre">main_fullpower.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/main_fullpower.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main_fullpower.main" title="Link to this definition"></a></dt>
+<dd><p>Initialize hardware peripherals and run the full-power non-blocking superloop.</p>
+</dd></dl>
+
+<p id="module-main_lowpower">Low-power variant of the Smart Greenhouse System main loop.</p>
+<section id="strategy">
+<h3>Strategy<a class="headerlink" href="#strategy" title="Link to this heading"></a></h3>
+<p>The display + encoder UI run continuously (they are interrupt-driven or polled
+at a short 250 ms tick), while the expensive “measure &amp; upload” work happens
+only once per ACTIVE_CYCLE_INTERVAL_MS (default 60 s).</p>
+<p>Between display refreshes the CPU drops into machine.lightsleep(), which halts
+the core clock and most peripherals but keeps:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>SRAM alive (all variables preserved)</p></li>
+<li><p>GPIO interrupts active (encoder still usable)</p></li>
+<li><p>RTC / time counter running (ticks_ms() stays accurate after wakeup)</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt>Power budget comparison (Pico W &#64; 3.3 V, rough estimates)</dt><dd><p>Original superloop with idle()   ~ 60–80 mA
+This variant (Wi-Fi kept on)     ~ 40–55 mA average (CPU sleeping ~248 ms</p>
+<blockquote>
+<div><p>out of every 250 ms display tick)</p>
+</div></blockquote>
+</dd>
+<dt>Incompatibilities / caveats</dt><dd><ul class="simple">
+<li><p>lightsleep() can interfere with USB-serial REPL on Pico W when sleeping
+for &gt;100 ms; fine on a standalone device, but may drop Thonny connection.
+If you debug via USB, comment out the lightsleep call and use idle() instead.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Authors: Richard Kralovsky, Ondrej Kovar, Adam Koutny</p>
+<dl class="simple">
+<dt>History</dt><dd><dl class="simple">
+<dt>26.11.2026  Created as low-power alternative to main.py.</dt><dd><p>Measure/upload active only during ACTIVE_CYCLE_INTERVAL_MS.
+Display + encoder remain fully responsive.
+CPU uses lightsleep() between 250 ms display ticks.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="main_lowpower.main">
+<span class="sig-prename descclassname"><span class="pre">main_lowpower.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/main_lowpower.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main_lowpower.main" title="Link to this definition"></a></dt>
+<dd><p>Initialize hardware peripherals and run the low-power lightsleep superloop.</p>
+</dd></dl>
+
+</section>
+<section id="hardware-drivers">
+<h2>Hardware Drivers<a class="headerlink" href="#hardware-drivers" title="Link to this heading"></a></h2>
+<section id="module-drivers.actuator">
+<span id="actuator-fan"></span><h3>Actuator (Fan)<a class="headerlink" href="#module-drivers.actuator" title="Link to this heading"></a></h3>
+<p>File:        actuator.py
+Project:     Smart Greenhouse Monitor (DE2)
+Platform:    Raspberry Pi Pico W (MicroPython)
+Authors:     Ondřej Kovář
+Description: Driver classes for actuators (MOSFET-driven digital fan switch).</p>
+<dl class="simple">
+<dt>Changelog:</dt><dd><ul class="simple">
+<li><p>2026-11-08: Initial implementaiton.</p></li>
+<li><p>2026-11-12: Added set_level() method for compatibility with level-based control.</p></li>
+<li><p>2026-11-19: Added is_active property for state checking.</p></li>
+<li><p>2026-11-23: Removing set_level() method, as it is not needed for digital actuators.</p></li>
+<li><p>2026-11-26: Added file header and documentation updates</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.actuator.</span></span><span class="sig-name descname"><span class="pre">Actuator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Fan'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_high</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/actuator.html#Actuator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.actuator.Actuator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Digital ON/OFF power actuator driver (e.g. for a MOSFET-switched fan).
+Operates via standard GPIO output without PWM.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator.is_active">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_active</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#drivers.actuator.Actuator.is_active" title="Link to this definition"></a></dt>
+<dd><p>Returns True if the actuator is currently running/on.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator.off">
+<span class="sig-name descname"><span class="pre">off</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/actuator.html#Actuator.off"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.actuator.Actuator.off" title="Link to this definition"></a></dt>
+<dd><p>Turn actuator OFF.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator.on">
+<span class="sig-name descname"><span class="pre">on</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/actuator.html#Actuator.on"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.actuator.Actuator.on" title="Link to this definition"></a></dt>
+<dd><p>Turn actuator fully ON.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator.set_state">
+<span class="sig-name descname"><span class="pre">set_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/actuator.html#Actuator.set_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.actuator.Actuator.set_state" title="Link to this definition"></a></dt>
+<dd><p>Explicitly set actuator state (True=ON, False=OFF).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.actuator.Actuator.toggle">
+<span class="sig-name descname"><span class="pre">toggle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/actuator.html#Actuator.toggle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.actuator.Actuator.toggle" title="Link to this definition"></a></dt>
+<dd><p>Toggle current state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="drivers.actuator.Fan">
+<span class="sig-prename descclassname"><span class="pre">drivers.actuator.</span></span><span class="sig-name descname"><span class="pre">Fan</span></span><a class="headerlink" href="#drivers.actuator.Fan" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#drivers.actuator.Actuator" title="drivers.actuator.Actuator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Actuator</span></code></a></p>
+</dd></dl>
+
+</section>
+<section id="module-drivers.bme280_sensor">
+<span id="bme280-environment-sensor"></span><h3>BME280 Environment Sensor<a class="headerlink" href="#module-drivers.bme280_sensor" title="Link to this heading"></a></h3>
+<p>BME280 environment sensor controller for Raspberry Pi Pico.
+Provides a class-based wrapper to initialize the sensor on a shared I2C bus,
+verifies hardware connection, and retrieves formatted readings.
+Based on bme280_read.py from LAB6 DE2 course
+Author: Adam Koutný
+History:
+2026-11-10 Initialization
+2026-11-19 Verified functionality using test_bme280.py
+2026-11-19 Verified integrated functionality in main
+2026-11-20 Added docstrings for Sphinx documentation</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.bme280_sensor.BME280Sensor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.bme280_sensor.</span></span><span class="sig-name descname"><span class="pre">BME280Sensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i2c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">118</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/bme280_sensor.html#BME280Sensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.bme280_sensor.BME280Sensor" title="Link to this definition"></a></dt>
+<dd><p>Wrapper for the BME280 temperature, humidity, and pressure sensor over I2C.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.bme280_sensor.BME280Sensor.get_readings">
+<span class="sig-name descname"><span class="pre">get_readings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/bme280_sensor.html#BME280Sensor.get_readings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.bme280_sensor.BME280Sensor.get_readings" title="Link to this definition"></a></dt>
+<dd><p>Read current environmental measurements from the sensor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(temperature,</span> <span class="pre">humidity,</span> <span class="pre">pressure)</span></code> in °C, % RH, and hPa.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-drivers.led_strip">
+<span id="neopixel-led-strip"></span><h3>NeoPixel LED Strip<a class="headerlink" href="#module-drivers.led_strip" title="Link to this heading"></a></h3>
+<p>NeoPixel LED strip controller module for Raspberry Pi Pico.
+Provides a simple class-based interface to initialize the strip,
+change the active color, and toggle the LEDs on or off.</p>
+<p>Author: Richard Kralovsky</p>
+<p>History
+12.11.2026 Init.
+12.11.2026 Tested functionality (test_led_strip.py + test_LightControl.py) decided whether to use white or purple light -&gt; purple
+19.11.2026 Verified integrated functionality in main</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.led_strip.LEDStrip">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.led_strip.</span></span><span class="sig-name descname"><span class="pre">LEDStrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_leds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/led_strip.html#LEDStrip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.led_strip.LEDStrip" title="Link to this definition"></a></dt>
+<dd><p>Controller for an addressable WS2812B NeoPixel LED strip.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.led_strip.LEDStrip.set_color">
+<span class="sig-name descname"><span class="pre">set_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/led_strip.html#LEDStrip.set_color"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.led_strip.LEDStrip.set_color" title="Link to this definition"></a></dt>
+<dd><p>Change the active RGB color used when the strip is turned ON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>r</strong> – Red channel intensity (0–255).</p></li>
+<li><p><strong>g</strong> – Green channel intensity (0–255).</p></li>
+<li><p><strong>b</strong> – Blue channel intensity (0–255).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.led_strip.LEDStrip.set_state">
+<span class="sig-name descname"><span class="pre">set_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/led_strip.html#LEDStrip.set_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.led_strip.LEDStrip.set_state" title="Link to this definition"></a></dt>
+<dd><p>Turn the entire LED strip ON or OFF.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> – <code class="docutils literal notranslate"><span class="pre">1</span></code> to turn on using <code class="docutils literal notranslate"><span class="pre">on_color</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code> to turn off.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-drivers.light_sensor">
+<span id="ldr-light-sensor"></span><h3>LDR Light Sensor<a class="headerlink" href="#module-drivers.light_sensor" title="Link to this heading"></a></h3>
+<p>Light sensor module for Raspberry Pi Pico.
+Reads ambient light levels via an ADC pin connected to an LDR voltage divider.
+Applies software hysteresis and multi-sample averaging to determine the
+required LED strip state without flickering.</p>
+<p>Based on optional task including LDR from LAB5 adc_read.py in DE2 course.</p>
+<p>Author: Richard Kralovsky</p>
+<p>History
+12.11.2026 Init.
+12.11.2026 Tested functionality (test_led_sensor.py + test_LightControl.py)
+16.11.2026 Added method read_percentage for better visual on OLED display
+19.11.2026 Verified integrated functionality in main</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.light_sensor.LightSensor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.light_sensor.</span></span><span class="sig-name descname"><span class="pre">LightSensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_low</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_high</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/light_sensor.html#LightSensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.light_sensor.LightSensor" title="Link to this definition"></a></dt>
+<dd><p>Ambient light sensor driver using an LDR voltage divider and ADC with hysteresis.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.light_sensor.LightSensor.check_light">
+<span class="sig-name descname"><span class="pre">check_light</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/light_sensor.html#LightSensor.check_light"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.light_sensor.LightSensor.check_light" title="Link to this definition"></a></dt>
+<dd><p>Evaluate ambient light with hysteresis and return the desired LED state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(led_state,</span> <span class="pre">light_pct)</span></code> where <code class="docutils literal notranslate"><span class="pre">led_state</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.light_sensor.LightSensor.read_percentage">
+<span class="sig-name descname"><span class="pre">read_percentage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/light_sensor.html#LightSensor.read_percentage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.light_sensor.LightSensor.read_percentage" title="Link to this definition"></a></dt>
+<dd><p>Convert averaged voltage to a relative light level (0 to 100%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>samples</strong> – Number of ADC samples to average.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Relative light level clamped to <code class="docutils literal notranslate"><span class="pre">0..100</span></code> %.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.light_sensor.LightSensor.read_voltage">
+<span class="sig-name descname"><span class="pre">read_voltage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/light_sensor.html#LightSensor.read_voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.light_sensor.LightSensor.read_voltage" title="Link to this definition"></a></dt>
+<dd><p>Read and average the raw ADC voltage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>samples</strong> – Number of ADC samples to average.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Averaged voltage in volts (0.0 to 3.3 V).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-drivers.rotary">
+<span id="ky-040-rotary-encoder"></span><h3>KY-040 Rotary Encoder<a class="headerlink" href="#module-drivers.rotary" title="Link to this heading"></a></h3>
+<p>File:        rotary.py
+Project:     Smart Greenhouse Monitor (DE2)
+Platform:    Raspberry Pi Pico W (MicroPython)
+Author:      Ondřej Kovář
+Description: Rotary encoder driver (KY-040) with integrated push button for MicroPython.
+Changelog:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>2026-11-09: Initial implementation.</p></li>
+<li><p>2026-11-12: Added button press detection and debouncing.</p></li>
+<li><p>2026-11-19: Debounce interval changes.</p></li>
+<li><p>2026-11-26: Added file header and documentation updates.</p></li>
+</ul>
+</div></blockquote>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.rotary.RotaryEncoder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.rotary.</span></span><span class="sig-name descname"><span class="pre">RotaryEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clk_pin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_pin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sw_pin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/rotary.html#RotaryEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.rotary.RotaryEncoder" title="Link to this definition"></a></dt>
+<dd><p>KY-040 Rotary Encoder driver using interrupt-driven quadrature decoding
+and interrupt-driven debounced push button handling.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.rotary.RotaryEncoder.is_button_pressed">
+<span class="sig-name descname"><span class="pre">is_button_pressed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/drivers/rotary.html#RotaryEncoder.is_button_pressed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.rotary.RotaryEncoder.is_button_pressed" title="Link to this definition"></a></dt>
+<dd><p>Returns True once if the button was pressed since the last check.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.rotary.RotaryEncoder.set_range">
+<span class="sig-name descname"><span class="pre">set_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/rotary.html#RotaryEncoder.set_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.rotary.RotaryEncoder.set_range" title="Link to this definition"></a></dt>
+<dd><p>Update value limits and step size.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-drivers.sh1106_display">
+<span id="sh1106-oled-display"></span><h3>SH1106 OLED Display<a class="headerlink" href="#module-drivers.sh1106_display" title="Link to this heading"></a></h3>
+<p>OLED Display Controller for Raspberry Pi Pico.
+Provides a class-based wrapper for the SH1106 OLED (128x64) to format and
+display environmental data, light hysteresis limits (%), and actuator states.
+Based on oled_display.py from DE2 course lab6
+Author: Adam Koutny</p>
+<p>History:
+2026-11-11 Initialization
+2026-11-19 Tested via test_oled.py, wrong I2C input (fixed)
+2026-11-19 Verified functionality via test_oled.py
+2026-11-19 Verified integrated functionality in main</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.sh1106_display.OLEDDisplay">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.sh1106_display.</span></span><span class="sig-name descname"><span class="pre">OLEDDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i2c</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/sh1106_display.html#OLEDDisplay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.sh1106_display.OLEDDisplay" title="Link to this definition"></a></dt>
+<dd><p>OLED display controller for the 128x64 SH1106 screen over I2C.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.sh1106_display.OLEDDisplay.off">
+<span class="sig-name descname"><span class="pre">off</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/sh1106_display.html#OLEDDisplay.off"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.sh1106_display.OLEDDisplay.off" title="Link to this definition"></a></dt>
+<dd><p>Clears the screen safely.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.sh1106_display.OLEDDisplay.show_data">
+<span class="sig-name descname"><span class="pre">show_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_lim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hum_lim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pres</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_pct</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_low</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_high</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fan_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">led_on</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">menu_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/sh1106_display.html#OLEDDisplay.show_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.sh1106_display.OLEDDisplay.show_data" title="Link to this definition"></a></dt>
+<dd><p>Render all greenhouse metrics, thresholds, and actuator states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>temp</strong> – Measured temperature (°C).</p></li>
+<li><p><strong>temp_lim</strong> – Active temperature limit (°C).</p></li>
+<li><p><strong>hum</strong> – Measured relative humidity (% RH).</p></li>
+<li><p><strong>hum_lim</strong> – Active humidity limit (% RH).</p></li>
+<li><p><strong>pres</strong> – Measured atmospheric pressure (hPa).</p></li>
+<li><p><strong>light_pct</strong> – Ambient light level (%).</p></li>
+<li><p><strong>light_low</strong> – Lower light threshold (%).</p></li>
+<li><p><strong>light_high</strong> – Upper light threshold (%).</p></li>
+<li><p><strong>fan_on</strong> – <code class="docutils literal notranslate"><span class="pre">True</span></code> if the fan is currently ON.</p></li>
+<li><p><strong>led_on</strong> – <code class="docutils literal notranslate"><span class="pre">True</span></code> if the LED strip is currently ON.</p></li>
+<li><p><strong>menu_mode</strong> – Active menu index (<code class="docutils literal notranslate"><span class="pre">0</span></code> = monitor, <code class="docutils literal notranslate"><span class="pre">1..4</span></code> = editing).</p></li>
+<li><p><strong>sensor_error</strong> – <code class="docutils literal notranslate"><span class="pre">True</span></code> to show a BME280 wiring/read error banner.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sh1106-oled-display-highlighted-menu">
+<h3>SH1106 OLED Display (Highlighted Menu)<a class="headerlink" href="#sh1106-oled-display-highlighted-menu" title="Link to this heading"></a></h3>
+</section>
+<section id="module-drivers.thingspeak_upload">
+<span id="thingspeak-cloud-uploader"></span><h3>ThingSpeak Cloud Uploader<a class="headerlink" href="#module-drivers.thingspeak_upload" title="Link to this heading"></a></h3>
+<p>ThingSpeak IoT Telemetry Module</p>
+<p>This module provides the <cite>ThingSpeakUpload</cite> class for sending smart greenhouse
+data to the cloud. It uploads BME280 sensor readings and current statuses of
+actuators (fan, light). It also ensures the Wi-Fi connection is active before
+attempting any data transfer.</p>
+<p>Based on the ‘bme280_telemetry.py’ script from the DE2 course.</p>
+<p>Author: Richard Kralovsky</p>
+<p>History
+16.11.2026 Init.
+16.11.2026 Tested functionality of ThingSpeak upload (test_tsupload.py)
+19.11.2026 Verified integrated functionality in main</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="drivers.thingspeak_upload.ThingSpeakUpload">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">drivers.thingspeak_upload.</span></span><span class="sig-name descname"><span class="pre">ThingSpeakUpload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ssid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/thingspeak_upload.html#ThingSpeakUpload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.thingspeak_upload.ThingSpeakUpload" title="Link to this definition"></a></dt>
+<dd><p>Wi-Fi and ThingSpeak HTTP POST telemetry uploader.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.thingspeak_upload.ThingSpeakUpload.disconnect">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/thingspeak_upload.html#ThingSpeakUpload.disconnect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.thingspeak_upload.ThingSpeakUpload.disconnect" title="Link to this definition"></a></dt>
+<dd><p>Disconnect from the network for a clean exit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="drivers.thingspeak_upload.ThingSpeakUpload.upload_data">
+<span class="sig-name descname"><span class="pre">upload_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">humidity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pressure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fan_status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">light_status</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/drivers/thingspeak_upload.html#ThingSpeakUpload.upload_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#drivers.thingspeak_upload.ThingSpeakUpload.upload_data" title="Link to this definition"></a></dt>
+<dd><p>Upload measured environmental data and actuator states to ThingSpeak.</p>
+<p>Always verifies the Wi-Fi connection before sending.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>temperature</strong> – Temperature in °C (field1).</p></li>
+<li><p><strong>humidity</strong> – Relative humidity in % RH (field2).</p></li>
+<li><p><strong>pressure</strong> – Atmospheric pressure in hPa (field3).</p></li>
+<li><p><strong>fan_status</strong> – Fan state <code class="docutils literal notranslate"><span class="pre">1</span></code> (ON) or <code class="docutils literal notranslate"><span class="pre">0</span></code> (OFF) (field4).</p></li>
+<li><p><strong>light_status</strong> – LED strip state <code class="docutils literal notranslate"><span class="pre">1</span></code> (ON) or <code class="docutils literal notranslate"><span class="pre">0</span></code> (OFF) (field5).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the upload succeeded, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hardware.html" class="btn btn-neutral float-left" title="Hardware &amp; Wiring" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Adam Koutný, Ondřej Kovář, Richard Královský.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
